@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenn Panel Peoduct - Panel & Reseller</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+            border-bottom: 3px solid #d4af37;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #a0a0a0;
+            letter-spacing: 1px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #2d2d2d 0%, #252525 100%);
+            padding: 20px 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #3a3a3a;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-3px);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8em;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2em;
+            color: #d4af37;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #2d2d2d 0%, #252525 100%);
+            padding: 20px 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #3a3a3a;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-3px);
+        }
+
+        .feature-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+
+        .feature-title {
+            color: #d4af37;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature-desc {
+            color: #a0a0a0;
+            line-height: 1.4;
+            font-size: 0.75em;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #2d2d2d 0%, #252525 100%);
+            border-radius: 15px;
+            padding: 40px 30px;
+            border: 2px solid #3a3a3a;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #f4d03f);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .product-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .product-title {
+            font-size: 1.8em;
+            color: #d4af37;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .product-subtitle {
+            color: #a0a0a0;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #3a3a3a;
+            transition: all 0.3s ease;
+        }
+
+        .price-item:hover {
+            padding-left: 10px;
+            border-bottom-color: #d4af37;
+        }
+
+        .price-item .spec {
+            color: #e0e0e0;
+            font-weight: 600;
+        }
+
+        .price-item .price {
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .benefits {
+            background: #1f1f1f;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .benefits h4 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1em;
+        }
+
+        .benefits ul {
+            list-style: none;
+        }
+
+        .benefits li {
+            padding: 8px 0;
+            color: #b0b0b0;
+            font-size: 0.9em;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .benefits li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #1a1a1a;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            margin-bottom: 80px;
+        }
+
+        .comparison-container {
+            background: linear-gradient(135deg, #2d2d2d 0%, #252525 100%);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid #3a3a3a;
+            overflow-x: auto;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #1f1f1f;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 18px 15px;
+            text-align: center;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .comparison-table thead {
+            background: #1a1a1a;
+        }
+
+        .comparison-table th {
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .comparison-table td {
+            color: #e0e0e0;
+            font-size: 0.95em;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: #252525;
+        }
+
+        .check {
+            color: #d4af37;
+            font-size: 1.5em;
+        }
+
+        .cross {
+            color: #ff6b6b;
+            font-size: 1.5em;
+        }
+
+        /* Server Specs */
+        .specs-section {
+            background: linear-gradient(135deg, #2d2d2d 0%, #252525 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #3a3a3a;
+            margin-bottom: 50px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .spec-item {
+            text-align: center;
+            padding: 12px 8px;
+            background: #1f1f1f;
+            border-radius: 8px;
+            border: 1px solid #3a3a3a;
+        }
+
+        .spec-icon {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .spec-title {
+            color: #d4af37;
+            font-size: 0.75em;
+            margin-bottom: 3px;
+            font-weight: bold;
+        }
+
+        .spec-value {
+            color: #a0a0a0;
+            font-size: 0.7em;
+        }
+
+        /* Payment Methods */
+        .payment-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .payment-card {
+            background: linear-gradient(135deg, #2d2d2d 0%, #252525 100%);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 2px solid #3a3a3a;
+            transition: all 0.3s ease;
+        }
+
+        .payment-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-3px);
+        }
+
+        .payment-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+
+        .payment-name {
+            color: #d4af37;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8em;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 80px;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, #2d2d2d 0%, #252525 100%);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid #3a3a3a;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: #d4af37;
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .faq-question h4 {
+            color: #d4af37;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .faq-toggle {
+            color: #d4af37;
+            font-size: 1.8em;
+            font-weight: 300;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: #1f1f1f;
+        }
+
+        .faq-answer.active {
+            max-height: 300px;
+            padding: 20px 25px;
+        }
+
+        .faq-answer p {
+            color: #b0b0b0;
+            line-height: 1.7;
+            font-size: 0.95em;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1f1f1f 100%);
+            padding: 60px 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #d4af37;
+            margin-top: 50px;
+        }
+
+        .cta-section h3 {
+            color: #d4af37;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #1a1a1a;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .testi-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 1.1em;
+            border: 2px solid #d4af37;
+            padding: 10px 30px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .testi-link:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: #FFF;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 2px 2px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 2px solid #3a3a3a;
+            color: #808080;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .section-title {
+                font-size: 1.8em;
+            }
+
+            .products-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .comparison-table {
+                font-size: 0.8em;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px;
+            }
+
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kenn</h1>
+        <p>Menyediakan Panel Petrodactyl Private & Public dan Reseller Private & Public</p>
+    </header>
+
+    <div class="container">
+        <!-- Panel Private -->
+        <h2 class="section-title">ready panel private</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">Panel Private</h3>
+                    <p class="product-subtitle">Server Private kennzy</p>
+                </div>
+
+                <ul class="price-list">
+                    <li class="price-item">
+                        <span class="spec">2GB</span>
+                        <span class="price">Rp 3.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">3GB</span>
+                        <span class="price">Rp 4.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">4GB</span>
+                        <span class="price">Rp 5.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">5GB</span>
+                        <span class="price">Rp 6.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">6GB</span>
+                        <span class="price">Rp 7.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">7GB</span>
+                        <span class="price">Rp 8.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">8GB</span>
+                        <span class="price">Rp 9.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">10GB</span>
+                        <span class="price">Rp 10.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">UNLIMITED</span>
+                        <span class="price">Rp 12.000</span>
+                    </li>
+                </ul>
+
+                <div class="benefits">
+                    <h4>Benefit</h4>
+                    <ul>
+                        <li>Panel high quality</li>
+                        <li>Spek VPS R16C8</li>
+                        <li>Panel ber protect</li>
+                        <li>Panel ON 24/7</li>
+                        <li>Anti lemot</li>
+                        <li>Anti intip</li>
+                        <li>Anti colong SC</li>
+                        <li>Anti colong session</li>
+                        <li>Anti delete</li>
+                        <li>Buy UNLI: Garansi 30h unlimited replace</li>
+                        <li>Masuk grup khusus buyer garansi</li>
+                    </ul>
+                </div>
+
+                <span class="badge">Tertarik? Chat Admin Di Bawah</span>
+            </div>
+        </div>
+
+        <!-- Panel Public -->
+        <h2 class="section-title">ready Panel Public</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">Panel Public</h3>
+                    <p class="product-subtitle">Server public kennzy</p>
+                </div>
+
+                <ul class="price-list">
+                    <li class="price-item">
+                        <span class="spec">2GB</span>
+                        <span class="price">Rp 2.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">3GB</span>
+                        <span class="price">Rp 3.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">4GB</span>
+                        <span class="price">Rp 4.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">5GB</span>
+                        <span class="price">Rp 5.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">6GB</span>
+                        <span class="price">Rp 6.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">7GB</span>
+                        <span class="price">Rp 7.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">8GB</span>
+                        <span class="price">Rp 8.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">10GB</span>
+                        <span class="price">Rp 9.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">UNLIMITED</span>
+                        <span class="price">Rp 10.000</span>
+                    </li>
+                </ul>
+
+                <div class="benefits">
+                    <h4>Benefit</h4>
+                    <ul>
+                        <li>Panel high quality</li>
+                        <li>Spek VPS R16C8</li>
+                        <li>Panel ON 24/7</li>
+                        <li>Panel awet</li>
+                        <li>Anti lemot</li>
+                        <li>Buy UNLI: Garansi 20h unlimited replace</li>
+                        <li>Masuk grup khusus buyer garansi</li>
+                    </ul>
+                </div>
+
+                <span class="badge">Tertarik? Chat Admin Di Bawah</span>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <h2 class="section-title">Private vs Public</h2>
+        <div class="comparison-section">
+            <div class="comparison-container">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>plus & minus</th>
+                            <th>PRIVATE</th>
+                            <th>PUBLIC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>High Quality Panel</td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>VPS R16C8</td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>Panel Protected</td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="cross">✗</span></td>
+                        </tr>
+                        <tr>
+                            <td>Anti Intip</td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="cross">✗</span></td>
+                        </tr>
+                        <tr>
+                            <td>Anti Colong SC</td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="cross">✗</span></td>
+                        </tr>
+                        <tr>
+                            <td>Anti Delete</td>
+                            <td><span class="check">✓</span></td>
+                            <td><span class="cross">✗</span></td>
+                        </tr>
+                        <tr>
+                            <td>Unli replace</td>
+                            <td>30 Hari</td>
+                            <td>20 Hari</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Reseller -->
+        <h2 class="section-title">Reseller Panel </h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">Reseller Private</h3>
+                    <p class="product-subtitle">Start Your Business With Kennzy Server Private</p>
+                </div>
+
+                <ul class="price-list">
+                    <li class="price-item">
+                        <span class="spec">Per Bulan</span>
+                        <span class="price">Rp 15.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">Permanen</span>
+                        <span class="price">Rp 25.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">+ PTPT/Bulan</span>
+                        <span class="price">Rp 10.000</span>
+                    </li>
+                </ul>
+
+                <div class="benefits">
+                    <h4>Benefit</h4>
+                    <ul>
+                        <li>Panel high quality</li>
+                        <li>Anti lemot</li>
+                        <li>No delay</li>
+                        <li>Spek VPS R16C8</li>
+                        <li>Panel aman 100%</li>
+                        <li>Bisa jualan panel</li>
+                        <li>Balmod kalo niat</li>
+                        <li>No intip</li>
+                        <li>No colong SC</li>
+                        <li>No delete server</li>
+                        <li>No colong session</li>
+                    </ul>
+                </div>
+
+                <span class="badge">Tertarik? Chat Admin Di Bawah</span>
+            </div>
+
+            <div class="product-card">
+                <div class="product-header">
+                    <h3 class="product-title">Reseller Public</h3>
+                    <p class="product-subtitle">Start Your Business With Kennzy Server Public </p>
+                </div>
+
+                <ul class="price-list">
+                    <li class="price-item">
+                        <span class="spec">Per Bulan</span>
+                        <span class="price">Rp 10.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">Permanen</span>
+                        <span class="price">Rp 20.000</span>
+                    </li>
+                    <li class="price-item">
+                        <span class="spec">No PTPT</span>
+                        <span class="price">-</span>
+                    </li>
+                </ul>
+
+                <div class="benefits">
+                    <h4>Benefits</h4>
+                    <ul>
+                        <li>Panel high quality</li>
+                        <li>No delay</li>
+                        <li>Anti lemot</li>
+                        <li>Spek VPS R16C8</li>
+                        <li>Bisa jadi kang panel</li>
+                        <li>Balmod asal niat</li>
+                        <li>Bebas cpanel</li>
+                        <li>Tau sendiri resiko panel public 🗿</li>
+                    </ul>
+                </div>
+
+                <span class="badge">Tertarik? Chat Admin Di Bawah</span>
+            </div>
+        </div>
+
+        <!-- Server Specs -->
+        <div class="specs-section">
+            <h2 class="section-title" style="margin-bottom: 5px; font-size: 1.5em;">Server Specifications</h2>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <div class="spec-icon">💻</div>
+                    <div class="spec-title">CPU</div>
+                    <div class="spec-value">16 Cores</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">🧠</div>
+                    <div class="spec-title">RAM</div>
+                    <div class="spec-value">24GB DDR8</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">⚡</div>
+                    <div class="spec-title">Active</div>
+                    <div class="spec-value">24/7</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">🌐</div>
+                    <div class="spec-title">Network</div>
+                    <div class="spec-value">1Gbps</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">🔒</div>
+                    <div class="spec-title">Security</div>
+                    <div class="spec-value">DDoS Protected</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">📍</div>
+                    <div class="spec-title">Location</div>
+                    <div class="spec-value">Singapore</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="payment-section">
+            <h2 class="section-title">Payment Methods</h2>
+            <div class="payment-methods">
+                <div class="payment-card">
+                    <div class="payment-icon">💳</div>
+                    <div class="payment-name">QRIS</div>
+                </div>
+                <div class="payment-card">
+                    <div class="payment-icon">🏦</div>
+                    <div class="payment-name">Transfer Bank</div>
+                </div>
+                <div class="payment-card">
+                    <div class="payment-icon">📱</div>
+                    <div class="payment-name">E-Wallet</div>
+                </div>
+                <div class="payment-card">
+                    <div class="payment-icon">💰</div>
+                    <div class="payment-name">Dana</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2 class="section-title">FAQ</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h4>Apa perbedaan Panel Private dan Public?</h4>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Panel Private memiliki keamanan lebih tinggi dengan fitur anti intip, anti colong SC, dan anti delete. Panel Public lebih terjangkau namun memiliki resiko keamanan yang lebih rendah karena bersifat publik.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h4>Apakah ada garansi?</h4>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Ya! Untuk pembelian panel unlimited, kami memberikan garansi unli replace selama 30 hari untuk Private dan 20 haru untuk Public. Buyer juga akan masuk grup khusus dengan garansi penuh.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h4>Group Garansi via tele & wa?</h4>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>admin menyediakan 2 group yaitu via tele dan wa, jika wa kalian sering kebanned kalian bisa masuk via tele, namun jika kaian tidak punya akun tele atau penyimpanan hp kalian tidak cukup admin sediakan via wa jadi tidak perlu takut memikirkan itu.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h4>kenapa reseller private permane pelanggan wajib ptpt?</h4>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>karna server private butuh biaya buat perawatan server & perpanjang vps, jika tidak ptpt admin kelamaan bakal bangkrut.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h4>Apakah panel disini hanya  bisa digunakan untuk bot?</h4>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Ya, panel kami cocok untuk bot bug, jaga group, ataucpush kontak Dengan spesifikasi VPS R24C8, performa panel sangat stabil dan anti lemot.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h4>Apa yang dimaksud dengan PTPT?</h4>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>PTPT adalah biaya perpanjangan bulanan untuk paket Reseller Private Permanen. Setelah membayar Rp 25.000 untuk permanen, Anda hanya perlu membayar Rp 10.000 setiap bulannya untuk tetap aktif.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h3>Ragu dengan Kualitas? & takut tertipu?</h3>
+            <p style="color: #a0a0a0; font-size: 1.1em; margin-bottom: 10px;">Cek testimoni pelanggan</p>
+            <a href="https://t.me/testikennzy" class="testi-link" target="_blank">Lihat Testimoni</a>
+
+            <h3 style="margin-top: 50px;">Minat? Hubungi Admin</h3>
+            <div class="contact-buttons">
+                <a href="https://t.me/Kennvxy" class="contact-btn" target="_blank">kennzy #1</a>
+                <a href="https://t.me/keannzyy" class="contact-btn" target="_blank">kennzy #2</a>
+                <a href="https://wa.me/6285135729853" class="contact-btn" target="_blank">WhatsApp Kennzy</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6285135729853" class="whatsapp-float" target="_blank">
+        <span style="line-height: 60px;">💬</span>
+    </a>
+
+    <footer>
+        <p>&copy; 2025 Kenn Panel Product. Jangan ragu jangan bimbang.</p>
+        <p>Panel Kennzy pasti gacor bang</p>
+    </footer>
+
+    <script>
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                if (item !== answer) {
+                    item.classList.remove('active');
+                    item.previousElementSibling.querySelector('.faq-toggle').textContent = '+';
+                }
+            });
+            
+            // Toggle current FAQ
+            answer.classList.toggle('active');
+            toggle.textContent = answer.classList.contains('active') ? '−' : '+';
+        }
+    </script>
+</body>
+</html>
